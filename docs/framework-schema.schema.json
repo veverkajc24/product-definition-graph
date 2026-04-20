@@ -1,0 +1,865 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sdlc-framework-ai.local/docs/framework-schema.schema.json",
+  "title": "Semantic Product Definition Schema",
+  "description": "Machine-readable representation of the semantic product-definition schema for small-to-medium structured applications.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "purpose",
+    "capabilities",
+    "workflows",
+    "actors",
+    "data_models",
+    "integrations",
+    "constraints",
+    "decisions",
+    "relationships"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0"
+    },
+    "metadata": {
+      "$ref": "#/$defs/document_metadata"
+    },
+    "purpose": {
+      "$ref": "#/$defs/purpose"
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/capability"
+      }
+    },
+    "workflows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/workflow"
+      }
+    },
+    "actors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/actor"
+      }
+    },
+    "data_models": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/data_model"
+      }
+    },
+    "integrations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/integration"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/constraint"
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relationship"
+      }
+    }
+  },
+  "$defs": {
+    "document_metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_documents": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Controlled extension payload for domain-specific modules.",
+      "additionalProperties": true
+    },
+    "canonical_object_base": {
+      "type": "object",
+      "required": [
+        "id",
+        "type",
+        "name",
+        "summary",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "Purpose",
+            "Capability",
+            "Workflow",
+            "Actor",
+            "DataModel",
+            "Integration",
+            "Constraint",
+            "Decision"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "confirmed",
+            "inferred",
+            "deprecated"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lifecycle_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "owners": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "purpose": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/canonical_object_base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "problem_statement",
+            "target_users",
+            "desired_outcomes",
+            "product_boundaries"
+          ],
+          "properties": {
+            "type": {
+              "const": "Purpose"
+            },
+            "problem_statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "target_users": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "desired_outcomes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "product_boundaries": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "success_measures": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "domain_context": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "capability": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/canonical_object_base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "description",
+            "primary_actors",
+            "outcome"
+          ],
+          "properties": {
+            "type": {
+              "const": "Capability"
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "primary_actors": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "outcome": {
+              "type": "string",
+              "minLength": 1
+            },
+            "priority": {
+              "type": "string",
+              "enum": [
+                "core",
+                "important",
+                "optional"
+              ]
+            },
+            "trigger_conditions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "acceptance_signals": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "workflow_step": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "actor_id",
+        "action",
+        "system_response"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "actor_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "action": {
+          "type": "string",
+          "minLength": 1
+        },
+        "system_response": {
+          "type": "string",
+          "minLength": 1
+        },
+        "step_kind": {
+          "type": "string",
+          "enum": [
+            "action",
+            "decision",
+            "wait",
+            "system",
+            "exception"
+          ]
+        },
+        "entry_conditions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "workflow_transition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_step_id",
+        "to_step_id",
+        "transition_kind"
+      ],
+      "properties": {
+        "from_step_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "to_step_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "condition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "transition_kind": {
+          "type": "string",
+          "enum": [
+            "success",
+            "failure",
+            "branch",
+            "loop",
+            "timeout"
+          ]
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "workflow": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/canonical_object_base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "trigger",
+            "steps",
+            "result"
+          ],
+          "properties": {
+            "type": {
+              "const": "Workflow"
+            },
+            "trigger": {
+              "type": "string",
+              "minLength": 1
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/workflow_step"
+              }
+            },
+            "result": {
+              "type": "string",
+              "minLength": 1
+            },
+            "transitions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/workflow_transition"
+              }
+            },
+            "preconditions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "postconditions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "exceptions": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "actor": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/canonical_object_base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "actor_kind",
+            "goals",
+            "permissions_summary"
+          ],
+          "properties": {
+            "type": {
+              "const": "Actor"
+            },
+            "actor_kind": {
+              "type": "string",
+              "enum": [
+                "human_role",
+                "system_role",
+                "external_party"
+              ]
+            },
+            "goals": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "permissions_summary": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "constraints": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "pain_points": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "automation_notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "key_field": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "type",
+        "required",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "data_model": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/canonical_object_base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "entity_name",
+            "description",
+            "model_kind",
+            "key_fields"
+          ],
+          "properties": {
+            "type": {
+              "const": "DataModel"
+            },
+            "entity_name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model_kind": {
+              "type": "string",
+              "enum": [
+                "primary_entity",
+                "junction_entity",
+                "derived_projection",
+                "reference_entity"
+              ]
+            },
+            "key_fields": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/key_field"
+              }
+            },
+            "relationships": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "lifecycle_notes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "sensitivity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "regulated"
+              ]
+            },
+            "derived_from": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "integration": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/canonical_object_base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "integration_type",
+            "purpose",
+            "dependency_level"
+          ],
+          "properties": {
+            "type": {
+              "const": "Integration"
+            },
+            "integration_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "purpose": {
+              "type": "string",
+              "minLength": 1
+            },
+            "dependency_level": {
+              "type": "string",
+              "enum": [
+                "optional",
+                "important",
+                "critical"
+              ]
+            },
+            "data_exchanged": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "failure_impact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fallback_mode": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "constraint": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/canonical_object_base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "category",
+            "enforcement_layer",
+            "statement",
+            "importance"
+          ],
+          "properties": {
+            "type": {
+              "const": "Constraint"
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "business_policy",
+                "validation",
+                "security",
+                "compliance",
+                "quality",
+                "operational"
+              ]
+            },
+            "enforcement_layer": {
+              "type": "string",
+              "enum": [
+                "domain",
+                "workflow",
+                "data",
+                "access",
+                "integration",
+                "system"
+              ]
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "importance": {
+              "type": "string",
+              "enum": [
+                "critical",
+                "high",
+                "medium",
+                "low"
+              ]
+            },
+            "structured_details": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            },
+            "violation_impact": {
+              "type": "string",
+              "minLength": 1
+            },
+            "enforcement_mode": {
+              "type": "string",
+              "enum": [
+                "hard_block",
+                "warning",
+                "review_required",
+                "informational"
+              ]
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "decision": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/canonical_object_base"
+        },
+        {
+          "type": "object",
+          "required": [
+            "decision_status",
+            "statement",
+            "rationale"
+          ],
+          "properties": {
+            "type": {
+              "const": "Decision"
+            },
+            "decision_status": {
+              "type": "string",
+              "enum": [
+                "open_question",
+                "assumption",
+                "proposed",
+                "resolved",
+                "rejected"
+              ]
+            },
+            "statement": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            },
+            "alternatives": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "resolution": {
+              "type": "string",
+              "minLength": 1
+            },
+            "owner": {
+              "type": "string",
+              "minLength": 1
+            },
+            "due_context": {
+              "type": "string",
+              "minLength": 1
+            },
+            "confidence": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            }
+          }
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "relationship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "relationship",
+        "target_id"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relationship": {
+          "type": "string",
+          "enum": [
+            "frames",
+            "serves",
+            "realized_by",
+            "involves",
+            "reads",
+            "writes",
+            "depends_on",
+            "integrates_with",
+            "applies_to",
+            "affects",
+            "resolves",
+            "derived_from"
+          ]
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    }
+  }
+}

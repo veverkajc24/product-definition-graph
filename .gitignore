@@ -1,0 +1,16 @@
+# Local BMAD / agent runtime files
+.agents/
+.github/skills/
+_bmad/
+_bmad-output/
+
+# Local Codex / Python package cache
+.codex-python-packages/
+
+# Python runtime artifacts
+__pycache__/
+*.py[cod]
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
