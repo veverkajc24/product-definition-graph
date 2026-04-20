@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://sdlc-framework-ai.local/docs/framework-schema.schema.json",
+  "$id": "https://github.com/veverkajc24/product-definition-graph/blob/main/docs/framework-schema.schema.json",
   "title": "Semantic Product Definition Schema",
   "description": "Machine-readable representation of the semantic product-definition schema for small-to-medium structured applications.",
   "type": "object",
