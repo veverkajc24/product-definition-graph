@@ -19,6 +19,7 @@ This repo contains:
 - a machine-readable JSON Schema
 - example models in multiple domains
 - validation, projection, and HTML rendering scripts
+- prompt contracts and derived handoff tooling for AI-assisted workflows
 
 The framework is designed to capture durable product truth in a typed graph:
 
@@ -102,6 +103,7 @@ Run the full loop on the golf example:
 python scripts/validate_framework_model.py examples/example-golf-league-manager-model.json
 python scripts/project_builder_view.py examples/example-golf-league-manager-model.json --output examples/example-golf-league-manager-builder-view.json
 python scripts/render_builder_view_html.py examples/example-golf-league-manager-builder-view.json --output examples/example-golf-league-manager-builder-view.html
+python scripts/project_development_handoff.py examples/example-golf-league-manager-model.json --output examples/example-golf-league-manager-development-handoff.md
 ```
 
 That gives you:
@@ -110,6 +112,7 @@ That gives you:
 - graph integrity validation
 - a compiled builder-view projection
 - a static HTML builder view for human inspection
+- a derived development handoff for implementation planning and AI coding-agent context
 
 Validate all included examples:
 
@@ -171,8 +174,12 @@ Watch for the distinction between:
   Definition of the primary builder-facing workspace
 - [framework-tooling.md](docs/framework-tooling.md)
   Tooling overview and usage
+- [ai-workflows.md](docs/ai-workflows.md)
+  AI-assisted discovery and development handoff workflow contracts
 - [examples](examples)
   Example canonical models and generated builder views
+- [prompts](prompts)
+  Prompt templates for ProductGraph discovery, model update, and development handoff
 - [scripts](scripts)
   Validation, projection, and rendering scripts
 
@@ -184,12 +191,32 @@ Current tooling includes:
 - graph integrity checks beyond raw schema shape
 - builder-view projection compilation
 - static HTML rendering of builder-view projections
+- derived development handoff generation
 
 Core scripts:
 
 - [validate_framework_model.py](scripts/validate_framework_model.py)
 - [project_builder_view.py](scripts/project_builder_view.py)
 - [render_builder_view_html.py](scripts/render_builder_view_html.py)
+- [project_development_handoff.py](scripts/project_development_handoff.py)
+
+## AI-Assisted Workflows
+
+AI workflows are layered on top of the canonical model rather than embedded into
+the schema.
+
+Current workflow artifacts include:
+
+- [AI workflow contracts](docs/ai-workflows.md)
+- [Discovery-to-model prompt](prompts/productgraph-discovery-to-model.md)
+- [Model-update prompt](prompts/productgraph-model-update.md)
+- [Development-handoff prompt](prompts/productgraph-development-handoff.md)
+- deterministic development handoff projection via
+  [project_development_handoff.py](scripts/project_development_handoff.py)
+
+The discovery prompts are review aids. Their JSON output should be validated
+before use. The development handoff script consumes a validated model and emits a
+derived Markdown artifact; it does not mutate the canonical model.
 
 ## Current Status
 
@@ -203,41 +230,10 @@ into the canonical model:
 - scheduling and recurrence
 - notification policy
 - financial and compliance-specific modules
-- AI execution packet generation
+- AI execution runtime modules
 
 The current position of the repo should be:
 
 - strong on canonical structure
 - strong on validation and projection
 - early on authoring workflows and interactive tooling
-
-## Recommended Publishing Strategy
-
-If you publish this repo externally, lead with it as:
-
-> A semantic product-definition standard and reference toolkit for structured
-> applications.
-
-Do not lead with:
-
-- "framework for all software"
-- "AI software generator"
-- "replacement for PRDs, planning, and architecture"
-
-The narrower and more defensible story is better.
-
-## Likely Next Steps
-
-The most practical next moves are:
-
-- add a publish-facing project page or docs site
-- build an AI-assisted authoring workflow on top of the canonical model
-- add one or two more example domains
-- define a clear extension policy for domain-specific modules
-
-The highest-leverage product direction is probably a **hybrid authoring model**:
-
-- users start from conversation or rough notes
-- AI drafts or updates the canonical model
-- humans review and refine it in the builder view
-- downstream projections are generated for builders, developers, and agents

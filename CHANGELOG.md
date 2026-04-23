@@ -15,3 +15,5 @@ still stabilizing.
 - Added Golf League Manager and Vendor Onboarding Portal examples.
 - Added repository publishing basics: license, requirements, contribution
   guidance, and example documentation.
+- Added AI workflow contracts, prompt templates, and derived development handoff
+  projection tooling.

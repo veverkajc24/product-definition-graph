@@ -8,6 +8,7 @@ product-definition schema:
 - schema validation
 - graph integrity validation
 - primary builder-view projection compilation
+- development handoff projection
 
 The goal is to keep the canonical model machine-checkable and make the builder
 workspace derivable from the graph instead of hand-curated.
@@ -60,6 +61,25 @@ This produces a static HTML document for human inspection of the projection:
 - full capability slices with workflows, actors, data, integrations, constraints, and decisions
 - raw JSON details for each slice when deeper inspection is needed
 
+### Generate a development handoff
+
+```bash
+python scripts/project_development_handoff.py examples/example-golf-league-manager-model.json --output examples/example-golf-league-manager-development-handoff.md
+```
+
+This produces a derived Markdown handoff for developers and AI coding agents:
+
+- product brief
+- implementation brief by capability slice
+- workflow summary
+- data model summary
+- integration summary
+- constraints and open decisions
+- coding-agent handoff packet
+
+The handoff script validates the canonical model before projection. It does not
+mutate the model.
+
 ## Current Projection Contract
 
 The builder projection is intentionally a derived artifact, not canonical truth.
@@ -72,6 +92,17 @@ It assumes:
 
 The projection currently targets the builder view described in
 `docs/framework-builder-view.md`.
+
+## Development Handoff Contract
+
+The development handoff is also a projection, not canonical truth. It assumes:
+
+- one validated canonical ProductGraph model
+- explicit typed relationships
+- capability-centered implementation context
+- unresolved decisions surfaced before dependent implementation guidance
+
+The output should be regenerated after canonical model changes.
 
 ## Dependency
 

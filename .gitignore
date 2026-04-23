@@ -6,6 +6,7 @@ _bmad-output/
 
 # Local Codex / Python package cache
 .codex-python-packages/
+sessions/
 
 # Python runtime artifacts
 __pycache__/
