@@ -33,16 +33,16 @@ and unresolved modeling decisions.
 ## Validate Examples
 
 ```bash
-python scripts/validate_framework_model.py examples/example-golf-league-manager-model.json
-python scripts/validate_framework_model.py examples/example-vendor-onboarding-portal-model.json
+python design/scripts/validate_framework_model.py examples/example-golf-league-manager-model.json
+python design/scripts/validate_framework_model.py examples/example-vendor-onboarding-portal-model.json
 ```
 
 ## Regenerate Builder Views
 
 ```bash
-python scripts/project_builder_view.py examples/example-golf-league-manager-model.json --output examples/example-golf-league-manager-builder-view.json
-python scripts/render_builder_view_html.py examples/example-golf-league-manager-builder-view.json --output examples/example-golf-league-manager-builder-view.html
+python viewing/scripts/project_builder_view.py examples/example-golf-league-manager-model.json --output output/example-golf-league-manager-builder-view.json
+python viewing/scripts/render_builder_view_html.py output/example-golf-league-manager-builder-view.json --output output/example-golf-league-manager-builder-view.html
 
-python scripts/project_builder_view.py examples/example-vendor-onboarding-portal-model.json --output examples/example-vendor-onboarding-portal-builder-view.json
-python scripts/render_builder_view_html.py examples/example-vendor-onboarding-portal-builder-view.json --output examples/example-vendor-onboarding-portal-builder-view.html
+python viewing/scripts/project_builder_view.py examples/example-vendor-onboarding-portal-model.json --output output/example-vendor-onboarding-portal-builder-view.json
+python viewing/scripts/render_builder_view_html.py output/example-vendor-onboarding-portal-builder-view.json --output output/example-vendor-onboarding-portal-builder-view.html
 ```

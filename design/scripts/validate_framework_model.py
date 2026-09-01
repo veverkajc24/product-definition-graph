@@ -5,9 +5,9 @@ import json
 import sys
 from pathlib import Path
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-if str(SCRIPT_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPT_DIR))
+CORE_SRC = Path(__file__).resolve().parents[2] / "core" / "src"
+if str(CORE_SRC) not in sys.path:
+    sys.path.insert(0, str(CORE_SRC))
 
 from framework_tools import ValidationErrorReport, load_json, validate_document
 
@@ -19,8 +19,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("model", help="Path to the model JSON file to validate.")
     parser.add_argument(
         "--schema",
-        default="docs/framework-schema.schema.json",
-        help="Path to the JSON Schema file. Defaults to docs/framework-schema.schema.json.",
+        default="core/schema/framework-schema.schema.json",
+        help="Path to the JSON Schema file. Defaults to core/schema/framework-schema.schema.json.",
     )
     parser.add_argument(
         "--json",

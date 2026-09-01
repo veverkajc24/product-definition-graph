@@ -26,15 +26,15 @@ python -m pip install -r requirements.txt
 Validate the included examples:
 
 ```bash
-python scripts/validate_framework_model.py examples/example-golf-league-manager-model.json
-python scripts/validate_framework_model.py examples/example-vendor-onboarding-portal-model.json
+python design/scripts/validate_framework_model.py examples/example-golf-league-manager-model.json
+python design/scripts/validate_framework_model.py examples/example-vendor-onboarding-portal-model.json
 ```
 
 Regenerate a builder view after changing a canonical model:
 
 ```bash
-python scripts/project_builder_view.py examples/example-golf-league-manager-model.json --output examples/example-golf-league-manager-builder-view.json
-python scripts/render_builder_view_html.py examples/example-golf-league-manager-builder-view.json --output examples/example-golf-league-manager-builder-view.html
+python viewing/scripts/project_builder_view.py examples/example-golf-league-manager-model.json --output output/example-golf-league-manager-builder-view.json
+python viewing/scripts/render_builder_view_html.py output/example-golf-league-manager-builder-view.json --output output/example-golf-league-manager-builder-view.html
 ```
 
 ## Pull Request Expectations
@@ -42,6 +42,6 @@ python scripts/render_builder_view_html.py examples/example-golf-league-manager-
 - Explain whether a change affects the schema, examples, tooling, or generated
   projections.
 - If a canonical example model changes, regenerate its builder JSON and HTML.
-- If the schema changes, update both `docs/framework-schema.md` and
-  `docs/framework-schema.schema.json`.
+- If the schema changes, update both `core/schema/framework-schema.md` and
+  `core/schema/framework-schema.schema.json`.
 - Avoid committing local BMAD, agent, or Codex runtime files.

@@ -1,7 +1,7 @@
 # Vendor Onboarding Portal Example Model
 
 This document maps a vendor onboarding portal to the semantic
-product-definition schema in `docs/framework-schema.md`. It is intentionally
+product-definition schema in `core/schema/framework-schema.md`. It is intentionally
 more policy-heavy and cross-functional than the golf example, while still
 remaining a medium-complexity structured application.
 

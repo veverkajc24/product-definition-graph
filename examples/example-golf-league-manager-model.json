@@ -5,7 +5,7 @@
     "name": "Golf League Manager Example Model",
     "summary": "Normalized machine-readable version of the golf league manager example mapped to the semantic product-definition schema.",
     "source_documents": [
-      "docs/framework-schema.md",
+      "core/schema/framework-schema.md",
       "examples/example-golf-league-manager-model.md"
     ],
     "notes": [

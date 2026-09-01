@@ -11,6 +11,11 @@ _bmad-output/
 __pycache__/
 *.py[cod]
 
+# Locally generated artifacts (keep folder documentation in version control)
+output/*
+!output/.gitkeep
+!output/README.md
+
 # OS/editor noise
 .DS_Store
 Thumbs.db

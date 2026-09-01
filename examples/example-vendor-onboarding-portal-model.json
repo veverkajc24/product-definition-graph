@@ -5,7 +5,7 @@
     "name": "Vendor Onboarding Portal Example Model",
     "summary": "Normalized machine-readable example of a medium-complexity vendor onboarding portal mapped to the semantic product-definition schema.",
     "source_documents": [
-      "docs/framework-schema.md",
+      "core/schema/framework-schema.md",
       "examples/example-vendor-onboarding-portal-model.md"
     ]
   },

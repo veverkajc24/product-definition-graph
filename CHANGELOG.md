@@ -7,6 +7,8 @@ still stabilizing.
 
 ## 0.1.0 - Unreleased
 
+- Reorganized the repository into `core`, `design`, and `viewing` modules.
+- Added a dedicated `output` directory for locally generated artifacts.
 - Added the canonical semantic product-definition schema.
 - Added a machine-readable JSON Schema for canonical model validation.
 - Added graph integrity validation beyond raw JSON shape checks.

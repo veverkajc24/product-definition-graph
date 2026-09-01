@@ -1,7 +1,7 @@
 # Golf League Manager Example Model
 
 This document maps the golf league manager application to the schema in
-`docs/framework-schema.md`. It uses typed objects, a controlled relationship
+`core/schema/framework-schema.md`. It uses typed objects, a controlled relationship
 vocabulary, and branching workflows.
 
 The product is still a small weekly league coordination app. The core loop is:

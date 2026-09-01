@@ -3,7 +3,7 @@
 ## Purpose
 
 This document defines the primary builder-facing workspace that sits on top of
-the machine-readable canonical model in `docs/framework-schema.schema.json`.
+the machine-readable canonical model in `core/schema/framework-schema.schema.json`.
 
 The design goal is to make the canonical model editable and comprehensible
 without turning the builder view into a second source of truth. The view should
