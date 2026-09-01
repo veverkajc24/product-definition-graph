@@ -4,10 +4,6 @@
     "document_id": "example.golf_league_manager",
     "name": "Golf League Manager Example Model",
     "summary": "Normalized machine-readable version of the golf league manager example mapped to the semantic product-definition schema.",
-    "source_documents": [
-      "core/schema/framework-schema.md",
-      "examples/example-golf-league-manager-model.md"
-    ],
     "notes": [
       "Decision objects use the common lifecycle status independently of decision_status.",
       "The open score-entry decision affects lock semantics but does not resolve them."
