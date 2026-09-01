@@ -235,7 +235,7 @@ def render_document(document: dict[str, Any]) -> str:
     .object-card {{ margin: .85rem 0; border: 1px solid rgba(255,255,255,.78); border-radius: 8px; background: rgba(255,255,255,.54); box-shadow: inset 0 1px rgba(255,255,255,.8), 0 8px 24px rgba(43,76,109,.08); scroll-margin-top: 1rem; }} .object-card:target {{ outline: 2px solid #2a9d8f; }} .object-card summary {{ display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem; cursor: pointer; list-style: none; }} .object-card summary::-webkit-details-marker {{ display: none; }} h3 {{ margin: 0; font-size: 1.1rem; }} .card-toggle {{ width: .7rem; height: .7rem; flex: 0 0 auto; border-right: 2px solid #315b79; border-bottom: 2px solid #315b79; transform: rotate(45deg) translateY(-.18rem); transition: transform .18s ease; }} .object-card[open] .card-toggle {{ transform: rotate(225deg) translate(-.18rem, -.18rem); }} .card-content {{ padding: 0 1.15rem 1.15rem; }} .card-content > p {{ margin: 0 0 1rem; color: #34536b; }}
     .properties, .detail-table {{ width: 100%; border-collapse: collapse; overflow: hidden; border: 1px solid rgba(62,107,145,.16); border-radius: 6px; }} .properties th, .properties td, .detail-table th, .detail-table td {{ padding: .6rem .75rem; border-bottom: 1px solid rgba(62,107,145,.12); text-align: left; vertical-align: top; }} .properties tr:last-child th, .properties tr:last-child td, .detail-table tr:last-child td {{ border-bottom: 0; }} .properties th {{ width: 30%; color: #315b79; background: rgba(213,233,247,.42); font-weight: 700; text-transform: capitalize; }} .detail-table th {{ color: #315b79; background: rgba(213,233,247,.42); font-size: .78rem; text-transform: uppercase; }} .properties td {{ min-width: 0; }} .properties ul, .properties dl {{ margin: 0; padding-left: 1.2rem; }} .detail-section {{ margin-top: 1rem; }} .detail-section h4 {{ margin: 0 0 .45rem; color: #315b79; font-size: .88rem; }} .chip-list {{ display: flex; flex-wrap: wrap; gap: .35rem; }} .chip {{ display: inline-block; border-radius: 999px; padding: .18rem .48rem; color: #21445e; background: #dbeaf5; font-size: .75rem; font-weight: 700; line-height: 1.2; text-transform: capitalize; }} .chip-tag {{ color: #6a4c14; background: #f8e6b5; }} .chip-status-confirmed, .chip-decision-status-resolved, .chip-required {{ color: #17664f; background: #ccefe1; }} .chip-status-draft, .chip-confidence-low, .chip-optional {{ color: #805117; background: #fae3b7; }} .chip-status-inferred, .chip-decision-status-open-question {{ color: #60518b; background: #e4ddf7; }} .chip-priority-core, .chip-importance-high, .chip-dependency-level-critical {{ color: #973c2b; background: #f9d3ca; }} .chip-priority-important, .chip-importance-medium, .chip-dependency-level-important {{ color: #255c87; background: #d3eaf8; }} .muted {{ color: #6f8494; }}
     .object-links {{ display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin-top: 1rem; padding-top: .8rem; border-top: 1px solid rgba(62,107,145,.15); }} .object-links > span {{ color: #53718a; font-size: .75rem; font-weight: 700; text-transform: uppercase; }} .relationship-link {{ max-width: 100%; overflow: hidden; border: 1px solid rgba(49,109,143,.22); border-radius: 999px; padding: .22rem .5rem; color: #1f5b72; background: rgba(217,247,240,.7); font-size: .72rem; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }}
-    .graph-panel {{ min-height: 720px; }} .graph-toolbar {{ display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; color: #53718a; font-size: .85rem; }} .graph-controls {{ display: flex; align-items: center; gap: .4rem; }} .graph-controls button {{ display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid rgba(49,109,143,.25); border-radius: 6px; color: #1f5b72; background: rgba(255,255,255,.62); cursor: pointer; font-size: 1.2rem; font-weight: 700; }} .graph-controls button:hover {{ background: rgba(217,247,240,.76); }} .graph-canvas {{ width: 100%; height: 640px; overflow: hidden; border: 1px solid rgba(255,255,255,.86); border-radius: 8px; background: rgba(255,255,255,.38); touch-action: none; }} .graph-canvas svg {{ display: block; width: 100%; height: 100%; }} .edge {{ stroke: #6385a4; stroke-opacity: .48; stroke-width: 1.5; }} .node {{ cursor: grab; }} .node:active {{ cursor: grabbing; }} .node circle {{ stroke: rgba(255,255,255,.92); stroke-width: 2; }} .node text {{ fill: #142c43; font-size: 12px; font-weight: 700; text-anchor: middle; pointer-events: none; }} .node .type {{ fill: #476981; font-size: 9px; font-weight: 600; }}
+    .graph-panel {{ min-height: 720px; }} .graph-toolbar {{ display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: .75rem; color: #53718a; font-size: .85rem; }} .graph-controls {{ display: flex; align-items: center; gap: .4rem; }} .graph-controls button {{ display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid rgba(49,109,143,.25); border-radius: 6px; color: #1f5b72; background: rgba(255,255,255,.62); cursor: pointer; font-size: 1.2rem; font-weight: 700; }} .graph-controls button:hover {{ background: rgba(217,247,240,.76); }} .graph-canvas {{ width: 100%; height: 640px; overflow: hidden; border: 1px solid rgba(255,255,255,.86); border-radius: 8px; background: rgba(255,255,255,.38); touch-action: none; }} .graph-canvas svg {{ display: block; width: 100%; height: 100%; cursor: grab; }} .graph-canvas svg.panning {{ cursor: grabbing; }} .edge {{ stroke: #6385a4; stroke-opacity: .48; stroke-width: 1.5; }} .node {{ cursor: grab; }} .node:active {{ cursor: grabbing; }} .node circle {{ stroke: rgba(255,255,255,.92); stroke-width: 2; }} .node text {{ fill: #142c43; font-size: 12px; font-weight: 700; text-anchor: middle; pointer-events: none; }} .node .type {{ fill: #476981; font-size: 9px; font-weight: 600; }}
     @media (max-width: 640px) {{ .shell {{ width: calc(100% - 1rem); margin-top: .5rem; }} header {{ padding: 1.5rem; }} main {{ padding: 1rem; }} .properties th {{ width: 38%; }} .graph-panel {{ min-height: 520px; }} .graph-canvas {{ height: 460px; }} }}
   </style>
 </head>
@@ -275,16 +275,44 @@ def render_document(document: dict[str, Any]) -> str:
             const data = JSON.parse(document.getElementById('graph-data').textContent);
             const svg = document.querySelector('.graph-canvas svg');
             const width = 1200, height = 640, centerX = width / 2, centerY = height / 2;
-            let zoom = .62;
+            let zoom = .62, cameraX = centerX, cameraY = centerY;
             const setZoom = () => {{
                 const viewWidth = width / zoom, viewHeight = height / zoom;
-                svg.setAttribute('viewBox', `${{centerX - viewWidth / 2}} ${{centerY - viewHeight / 2}} ${{viewWidth}} ${{viewHeight}}`);
+                svg.setAttribute('viewBox', `${{cameraX - viewWidth / 2}} ${{cameraY - viewHeight / 2}} ${{viewWidth}} ${{viewHeight}}`);
             }};
             document.querySelectorAll('[data-graph-zoom]').forEach((button) => button.addEventListener('click', () => {{
                 const direction = button.dataset.graphZoom;
-                zoom = direction === 'in' ? Math.min(1.5, zoom * 1.25) : direction === 'out' ? Math.max(.25, zoom / 1.25) : .62;
+                if (direction === 'reset') {{ zoom = .62; cameraX = centerX; cameraY = centerY; }}
+                else zoom = direction === 'in' ? Math.min(2.5, zoom * 1.25) : Math.max(.2, zoom / 1.25);
                 setZoom();
             }}));
+            svg.addEventListener('wheel', (event) => {{
+                event.preventDefault();
+                const rect = svg.getBoundingClientRect();
+                const horizontal = (event.clientX - rect.left) / rect.width;
+                const vertical = (event.clientY - rect.top) / rect.height;
+                const viewWidth = width / zoom, viewHeight = height / zoom;
+                const anchorX = cameraX - viewWidth / 2 + horizontal * viewWidth;
+                const anchorY = cameraY - viewHeight / 2 + vertical * viewHeight;
+                zoom = Math.max(.2, Math.min(2.5, zoom * (event.deltaY < 0 ? 1.12 : 1 / 1.12)));
+                const nextWidth = width / zoom, nextHeight = height / zoom;
+                cameraX = anchorX - (horizontal - .5) * nextWidth;
+                cameraY = anchorY - (vertical - .5) * nextHeight;
+                setZoom();
+            }}, {{ passive: false }});
+            svg.addEventListener('pointerdown', (event) => {{
+                if (event.target !== svg && event.target.parentNode !== svg) return;
+                event.preventDefault(); svg.setPointerCapture(event.pointerId); svg.classList.add('panning');
+                const startX = event.clientX, startY = event.clientY, initialX = cameraX, initialY = cameraY;
+                const move = (moveEvent) => {{
+                    const rect = svg.getBoundingClientRect();
+                    cameraX = initialX - (moveEvent.clientX - startX) * (width / zoom) / rect.width;
+                    cameraY = initialY - (moveEvent.clientY - startY) * (height / zoom) / rect.height;
+                    setZoom();
+                }};
+                const end = () => {{ svg.classList.remove('panning'); svg.removeEventListener('pointermove', move); }};
+                svg.addEventListener('pointermove', move); svg.addEventListener('pointerup', end, {{ once: true }}); svg.addEventListener('pointercancel', end, {{ once: true }});
+            }});
             setZoom();
             const typeOrder = ['purpose', 'capabilities', 'workflows', 'actors', 'data_models', 'integrations', 'constraints', 'decisions'];
             const colors = {{ purpose: '#e76f51', capabilities: '#e9b44c', workflows: '#46a0a0', actors: '#4d80b3', data_models: '#ba6b9a', integrations: '#6878aa', constraints: '#8a8697', decisions: '#71936c' }};
@@ -306,7 +334,7 @@ def render_document(document: dict[str, Any]) -> str:
                 data.nodes.forEach((node) => {{ const group = document.createElementNS(svg.namespaceURI, 'g'); group.setAttribute('class', 'node'); group.setAttribute('transform', `translate(${{node.x}} ${{node.y}})`); const circle = document.createElementNS(svg.namespaceURI, 'circle'); circle.setAttribute('r', node.type === 'purpose' ? '33' : '25'); circle.setAttribute('fill', colors[node.type]); const label = document.createElementNS(svg.namespaceURI, 'text'); label.setAttribute('y', '-2'); label.textContent = node.name.length > 17 ? `${{node.name.slice(0, 16)}}...` : node.name; const type = document.createElementNS(svg.namespaceURI, 'text'); type.setAttribute('class', 'type'); type.setAttribute('y', '12'); type.textContent = node.type.replace('_', ' '); group.append(circle, label, type); group.addEventListener('pointerdown', (event) => dragNode(event, node)); nodeLayer.append(group); }});
             }};
             function dragNode(event, node) {{
-                event.preventDefault(); svg.setPointerCapture(event.pointerId);
+                event.preventDefault(); event.stopPropagation(); svg.setPointerCapture(event.pointerId);
                 const move = (moveEvent) => {{ const point = svg.createSVGPoint(); point.x = moveEvent.clientX; point.y = moveEvent.clientY; const position = point.matrixTransform(svg.getScreenCTM().inverse()); node.x = Math.max(32, Math.min(width - 32, position.x)); node.y = Math.max(32, Math.min(height - 32, position.y)); redraw(); }};
                 const end = () => {{ svg.removeEventListener('pointermove', move); svg.removeEventListener('pointerup', end); }};
                 svg.addEventListener('pointermove', move); svg.addEventListener('pointerup', end, {{ once: true }});
