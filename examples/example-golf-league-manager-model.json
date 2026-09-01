@@ -1293,6 +1293,12 @@
     },
     {
       "source_id": "workflow.manage_rsvp_window",
+      "relationship": "reads",
+      "target_id": "data.member",
+      "rationale": "The workflow needs member identity and contact information for the RSVP experience."
+    },
+    {
+      "source_id": "workflow.manage_rsvp_window",
       "relationship": "writes",
       "target_id": "data.attendance_response",
       "rationale": "The workflow stores RSVP state."
@@ -1350,6 +1356,12 @@
       "relationship": "reads",
       "target_id": "data.pairing",
       "rationale": "Pairings are needed to finalize the round."
+    },
+    {
+      "source_id": "workflow.finalize_event_results",
+      "relationship": "reads",
+      "target_id": "data.member",
+      "rationale": "Member records identify the players represented in pairings and scorecards."
     },
     {
       "source_id": "workflow.finalize_event_results",

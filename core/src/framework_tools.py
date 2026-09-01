@@ -103,6 +103,17 @@ def validate_document(
                 f"Duplicate relationship {source_id} {relationship} {target_id} appears {count} times."
             )
 
+    connected_object_ids = {
+        object_id
+        for relationship in document["relationships"]
+        for object_id in (relationship["source_id"], relationship["target_id"])
+    }
+    orphaned_object_ids = sorted(set(objects) - connected_object_ids)
+    if orphaned_object_ids:
+        warnings.append(
+            "Objects without canonical relationships: " + ", ".join(orphaned_object_ids)
+        )
+
     for workflow in document["workflows"]:
         step_ids = _workflow_step_ids(workflow)
         for step in workflow["steps"]:
